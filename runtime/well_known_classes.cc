@@ -210,6 +210,8 @@ ArtField* WellKnownClasses::org_apache_harmony_dalvik_ddmc_Chunk_length;
 ArtField* WellKnownClasses::org_apache_harmony_dalvik_ddmc_Chunk_offset;
 ArtField* WellKnownClasses::org_apache_harmony_dalvik_ddmc_Chunk_type;
 
+ArtField* WellKnownClasses::java_lang_Boolean_FALSE;
+ArtField* WellKnownClasses::java_lang_Boolean_TRUE;
 ArtField* WellKnownClasses::java_lang_Byte_ByteCache_cache;
 ArtField* WellKnownClasses::java_lang_Character_CharacterCache_cache;
 ArtField* WellKnownClasses::java_lang_Short_ShortCache_cache;
@@ -471,6 +473,11 @@ void WellKnownClasses::InitFieldsAndMethodsOnly(JNIEnv* env) {
       class_linker, self, "Ljava/lang/Long$LongCache;", pointer_size);
   java_lang_Short_ShortCache_init = CachePrimitiveBoxingCacheConstructor(
       class_linker, self, "Ljava/lang/Short$ShortCache;", pointer_size);
+
+  java_lang_Boolean_FALSE =
+      CacheField(java_lang_Boolean.Get(), /*is_static=*/ true, "FALSE", "Ljava/lang/Boolean;");
+  java_lang_Boolean_TRUE =
+      CacheField(java_lang_Boolean.Get(), /*is_static=*/ true, "TRUE", "Ljava/lang/Boolean;");
 
   java_lang_Boolean_value = CacheValueInBoxField(java_lang_Boolean_valueOf, "Z");
   java_lang_Byte_value = CacheValueInBoxField(java_lang_Byte_valueOf, "B");
@@ -1191,6 +1198,8 @@ void WellKnownClasses::Clear() {
   org_apache_harmony_dalvik_ddmc_Chunk_offset = nullptr;
   org_apache_harmony_dalvik_ddmc_Chunk_type = nullptr;
 
+  java_lang_Boolean_FALSE = nullptr;
+  java_lang_Boolean_TRUE = nullptr;
   java_lang_Byte_ByteCache_cache = nullptr;
   java_lang_Character_CharacterCache_cache = nullptr;
   java_lang_Short_ShortCache_cache = nullptr;
